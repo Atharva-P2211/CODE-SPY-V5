@@ -1022,6 +1022,154 @@ body {
   50%     { box-shadow:0 0 0 7px rgba(176,96,255,0) }
 }
 
+/* ══════════════════════════════════════════
+   CodeSPY v6 — AWS FEATURES CSS
+══════════════════════════════════════════ */
+
+/* GLOBAL LEADERBOARD on home screen */
+.glb-section {
+  margin-top: 32px; padding-top: 22px;
+  border-top: 1px solid var(--bdr);
+}
+.glb-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 13px;
+}
+.glb-title {
+  font-family: var(--fm); font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; color: var(--txt3);
+  display: flex; align-items: center; gap: 7px;
+}
+.glb-live-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--grn);
+  animation: ldPulse 1.6s ease-in-out infinite;
+}
+.glb-refresh {
+  font-family: var(--fm); font-size: 9px; color: var(--txt3);
+  background: none; border: 1px solid var(--bdr); border-radius: 4px;
+  padding: 3px 9px; cursor: pointer; transition: all var(--t);
+}
+.glb-refresh:hover { color: var(--txt); border-color: var(--bdr2); }
+
+.glb-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 11px; border-radius: 7px; margin-bottom: 5px;
+  background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.04);
+  animation: cardSlide .35s ease-out both; transition: border-color var(--t);
+}
+.glb-row:hover { border-color: var(--bdr2); }
+.glb-row:first-child { border-color: rgba(255,201,64,.2); background: rgba(255,201,64,.03); }
+.glb-medal  { font-size: 14px; min-width: 22px; }
+.glb-name   { font-family: var(--fm); font-size: 10px; font-weight: 700; flex: 1; color: var(--txt); }
+.glb-tier   { font-size: 13px; }
+.glb-score  { font-family: var(--fb); font-size: 16px; color: var(--grn); min-width: 44px; text-align: right; }
+.glb-caught { font-size: 12px; }
+.glb-streak { font-family: var(--fm); font-size: 9px; color: var(--gld); }
+.glb-loading, .glb-empty {
+  font-family: var(--fm); font-size: 10px; color: var(--txt3);
+  text-align: center; padding: 16px; letter-spacing: 1px;
+}
+
+/* LIVE STATS BAR on home screen */
+.live-stats-bar {
+  display: flex; align-items: center; gap: 22px;
+  padding: 11px 16px; margin-top: 16px;
+  background: rgba(255,255,255,.03); border: 1px solid var(--bdr); border-radius: 8px;
+}
+.lsb-item { text-align: center; flex: 1 }
+.lsb-val  {
+  font-family: var(--fb); font-size: 22px; display: block;
+  color: var(--red); text-shadow: 0 0 14px rgba(255,59,92,.35);
+}
+.lsb-lbl  {
+  font-family: var(--fm); font-size: 8px; color: var(--txt3);
+  letter-spacing: 1.5px; margin-top: 2px; display: block;
+}
+.lsb-divider {
+  width: 1px; height: 30px; background: var(--bdr);
+}
+
+/* VOICE INDICATOR */
+#voice-indicator {
+  position: fixed; bottom: 18px; left: 18px; z-index: 8000;
+  display: flex; align-items: center; gap: 7px;
+  font-family: var(--fm); font-size: 9px; letter-spacing: 1px;
+  color: var(--txt3); background: rgba(0,0,0,.6);
+  border: 1px solid var(--bdr); border-radius: 99px;
+  padding: 5px 12px; backdrop-filter: blur(10px);
+  transition: all .3s ease; cursor: pointer;
+}
+#voice-indicator:hover { color: var(--txt); border-color: var(--bdr2); }
+#voice-indicator.speaking {
+  color: var(--purp); border-color: rgba(176,96,255,.4);
+  background: rgba(176,96,255,.08);
+  animation: voicePulse .8s ease-in-out infinite;
+}
+.voice-bars {
+  display: flex; gap: 2px; align-items: center; height: 12px;
+}
+.voice-bar {
+  width: 2px; background: currentColor; border-radius: 1px;
+  animation: voiceBar .6s ease-in-out infinite;
+}
+.voice-bar:nth-child(1) { height: 4px; animation-delay: 0s; }
+.voice-bar:nth-child(2) { height: 10px; animation-delay: .1s; }
+.voice-bar:nth-child(3) { height: 6px; animation-delay: .2s; }
+.voice-bar:nth-child(4) { height: 12px; animation-delay: .05s; }
+.voice-bar:nth-child(5) { height: 5px; animation-delay: .15s; }
+@keyframes voiceBar {
+  0%,100% { transform: scaleY(.4); }
+  50%     { transform: scaleY(1); }
+}
+@keyframes voicePulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(176,96,255,.4); }
+  50%     { box-shadow: 0 0 0 6px rgba(176,96,255,0); }
+}
+#voice-indicator.muted .voice-bars { opacity: .25; }
+
+/* AWS POWERED BADGE */
+.aws-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--fm); font-size: 9px; letter-spacing: 1.5px;
+  color: rgba(255,153,0,.9); border: 1px solid rgba(255,153,0,.25);
+  background: rgba(255,153,0,.07); padding: 4px 12px; border-radius: 4px;
+  margin-left: 8px;
+}
+.aws-badge svg { width: 12px; height: 12px; }
+
+/* BEDROCK LOADING indicator on voting screen */
+.bedrock-loading {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--fm); font-size: 10px; color: var(--purp);
+  padding: 12px 16px; border: 1px solid rgba(176,96,255,.2);
+  border-radius: 8px; background: rgba(176,96,255,.05);
+  margin-bottom: 12px; animation: bedrockPulse 1.5s ease-in-out infinite;
+}
+@keyframes bedrockPulse { 0%,100%{opacity:.7} 50%{opacity:1} }
+.bedrock-spinner {
+  width: 14px; height: 14px; border: 2px solid rgba(176,96,255,.3);
+  border-top-color: var(--purp); border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* GLOBAL LEADERBOARD on results screen */
+.global-lb-section {
+  margin-top: 18px; padding-top: 18px;
+  border-top: 1px solid var(--bdr);
+}
+.gls-title {
+  font-family: var(--fm); font-size: 9px; font-weight: 700;
+  letter-spacing: 2px; color: var(--txt3); margin-bottom: 11px;
+  display: flex; align-items: center; gap: 7px;
+}
+
+/* HOME SCREEN - badge update */
+.home-badge-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
 </style>
 </head>
 <body>
@@ -1053,9 +1201,15 @@ body {
 <div id="s-home" class="screen active">
 <div class="home-wrap">
   <div class="home-left">
-    <div class="home-badge">
-      <span class="live-dot"></span>
-      WHERE HUMANS OUTSMART MACHINES
+    <div class="home-badge-row">
+      <div class="home-badge">
+        <span class="live-dot"></span>
+        CODESPY — BETA
+      </div>
+      <div class="aws-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.527 10.747c-.895 0-1.626.313-2.192.94-.566.626-.849 1.468-.849 2.527 0 1.065.28 1.908.84 2.53.56.62 1.293.93 2.201.93.907 0 1.636-.314 2.188-.941.55-.628.826-1.473.826-2.534 0-1.06-.276-1.9-.826-2.52-.552-.62-1.284-.932-2.188-.932zm0 8.228c-1.462 0-2.64-.49-3.53-1.467-.89-.977-1.335-2.26-1.335-3.849 0-1.59.448-2.877 1.344-3.858.896-.982 2.07-1.473 3.52-1.473 1.453 0 2.63.49 3.523 1.47.892.982 1.339 2.27 1.339 3.861 0 1.59-.447 2.876-1.34 3.852-.893.977-2.07 1.464-3.52 1.464zM6.756 10.9c-.36-.07-.757-.104-1.192-.104-1.076 0-1.927.337-2.55 1.012-.624.676-.936 1.586-.936 2.73 0 1.127.302 2.026.906 2.697.603.671 1.41 1.007 2.42 1.007.66 0 1.25-.122 1.773-.365V10.9zm.74-1.29v8.28c-.85.404-1.85.607-2.997.607-1.5 0-2.702-.484-3.605-1.453C0 16.074-.451 14.8-.451 13.22c0-1.592.483-2.873 1.45-3.843.966-.97 2.237-1.455 3.81-1.455.548 0 1.083.055 1.606.165l1.08.523z"/></svg>
+        POWERED BY AWS
+      </div>
     </div>
     <h1>
       <span class="hero-word hw1">CODE</span>
@@ -1086,6 +1240,20 @@ body {
       <div class="stat"><span class="stat-n">20</span><span class="stat-l">MAX PLAYERS</span></div>
       <div class="stat"><span class="stat-n">+200</span><span class="stat-l">PTS MAX</span></div>
       <div class="stat"><span class="stat-n">1</span><span class="stat-l">AI HIDING</span></div>
+    </div>
+    <div class="live-stats-bar">
+      <div class="lsb-item"><span class="lsb-val" id="stat-games">—</span><span class="lsb-lbl">GAMES PLAYED</span></div>
+      <div class="lsb-divider"></div>
+      <div class="lsb-item"><span class="lsb-val" id="stat-rate">—</span><span class="lsb-lbl">CATCH RATE</span></div>
+      <div class="lsb-divider"></div>
+      <div class="lsb-item"><span class="lsb-val" id="stat-players">—</span><span class="lsb-lbl">AGENTS WORLDWIDE</span></div>
+    </div>
+    <div class="glb-section">
+      <div class="glb-header">
+        <span class="glb-title"><span class="glb-live-dot"></span>GLOBAL LEADERBOARD</span>
+        <button class="glb-refresh" onclick="GlobalLB.render('glb-home-list')">↻ Refresh</button>
+      </div>
+      <div id="glb-home-list"></div>
     </div>
   </div>
   <div class="home-right">
@@ -1452,6 +1620,7 @@ body {
     </div>
     <div class="vote-prog" id="vote-tally">0 / 0 votes cast</div>
   </div>
+  <div id="bedrock-status"></div>
   <div id="subs-grid" class="subs-grid"></div>
 </div>
 </div>
@@ -1479,6 +1648,10 @@ body {
       <div class="panel-hdr">CODE ANALYSIS</div>
       <div class="panel-body" id="analysis-list"></div>
     </div>
+  </div>
+  <div class="global-lb-section">
+    <div class="gls-title"><span class="glb-live-dot"></span>GLOBAL LEADERBOARD — TOP 10</div>
+    <div id="glb-results-list"></div>
   </div>
   <div class="res-actions">
     <button class="rbtn rb-red" onclick="SFX.click();GM.playAgain()">
@@ -1925,6 +2098,9 @@ const App = (() => {
     // Unlock audio on first interaction
     document.body.addEventListener('click', () => SFX?.unlock(), { once: true });
     document.body.addEventListener('keydown', () => SFX?.unlock(), { once: true });
+  // Load live AWS data on page load
+  GlobalStats.fetch_and_render();
+  GlobalLB.render('glb-home-list');
   });
 
   return { goto, current: () => cur };
@@ -2987,13 +3163,21 @@ const GM = (() => {
       }, 3000 + i * 1800 + Math.random() * 2000);
     });
 
-    // AI injects itself — uses the mutated version based on tier
-    setTimeout(() => {
-      _addSub('ai_agent', getAICode(S.challenge.id, S.tier), true);
+    // AI injects via Bedrock — real AI-generated code every round
+    const aiDelay = 5000 + Math.random() * 4000;
+    setTimeout(async () => {
+      // Show Bedrock loading indicator
+      const bStatus = document.getElementById('bedrock-status');
+      // Get AI code from Bedrock (falls back to local if AWS not configured)
+      const aiResult = await BedrockAI.generate(S.challenge, S.tier);
+      if (aiResult.source === 'bedrock') {
+        console.log('🤖 Using real Bedrock AI code');
+        Toast.info('🤖 AI Agent submitted via AWS Bedrock');
+      }
+      _addSub('ai_agent', aiResult.code, true);
       _updateSubCount();
-      // 🔶 AWS HOOK: In production, this calls AWS Bedrock/Lambda to generate actual AI code
-      // AWS.getAISubmission(S.challenge.id, S.tier).then(code => _addSub('ai_agent', code, true))
-    }, 5000 + Math.random() * 4000);
+      if (bStatus) bStatus.innerHTML = '';
+    }, aiDelay);
   }
 
   // ─── VOTING ───
@@ -3009,6 +3193,7 @@ const GM = (() => {
     _renderVoting();
     App.goto('voting');
     TypingUI.stop();
+    Voice.say('voting');
     setTimeout(() => AccChat.open(S.players, _startHeatmap), 400);
   }
 
@@ -3157,7 +3342,20 @@ const GM = (() => {
     // Share card after a moment
     setTimeout(() => ShareCard.show(myCorrect, bonusPts, S.tier, streak), 3400);
 
-    // 🔶 AWS HOOK: AWS.endRound(S.roomCode, S.votes, S.scores)
+    // Submit score to DynamoDB global leaderboard
+    const myName = S.players.find(p => p.id === S.myId)?.name || 'Anonymous';
+    GlobalLB.submit(myName, bonusPts, S.tier, myCorrect, streak);
+
+    // Render global leaderboard on results screen
+    setTimeout(() => GlobalLB.render('glb-results-list'), 1500);
+
+    // Voice narration via Polly/Web Speech
+    setTimeout(() => {
+      Voice.say('results');
+      if (myCorrect) setTimeout(() => Voice.say('caught'), 2000);
+      else           setTimeout(() => Voice.say('escaped'), 2000);
+      if (streak >= 2) setTimeout(() => Voice.say('streak'), 3500);
+    }, 1200);
   }
 
   function _renderLB(aiSub) {
@@ -3512,6 +3710,272 @@ const Wildcard = (() => {
   return {tryShow,use};
 })();
 
+
+// ═══════════════════════════════════════════════════════════
+//  CodeSPY — AWS CLIENT
+//  Handles all AWS service calls from the frontend.
+//  Replace API_BASE_URL with your actual API Gateway URL
+//  after running setup_aws.py
+// ═══════════════════════════════════════════════════════════
+
+const AWS_CONFIG = {
+  // ⚠️ REPLACE THIS with your actual API Gateway URL after setup
+  // Format: https://xxxxxxxxxx.execute-api.ap-south-1.amazonaws.com/prod
+  API_URL: 'YOUR_API_GATEWAY_URL',
+
+  // Feature flags — set to false to use local fallbacks
+  USE_BEDROCK:     true,   // Real AI code generation
+  USE_LEADERBOARD: true,   // Global DynamoDB leaderboard
+  USE_POLLY:       true,   // Voice narration
+  USE_STATS:       true,   // Live global stats
+
+  // Timeouts
+  AI_TIMEOUT_MS: 8000,   // 8 seconds max for Bedrock
+  LB_TIMEOUT_MS: 4000,   // 4 seconds for leaderboard
+};
+
+// ── FETCH HELPER ───────────────────────────────────────────
+async function awsFetch(endpoint, options = {}, timeoutMs = 5000) {
+  const controller = new AbortController();
+  const tid = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(endpoint, { ...options, signal: controller.signal });
+    clearTimeout(tid);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (e) {
+    clearTimeout(tid);
+    throw e;
+  }
+}
+
+// ── BEDROCK: AI CODE GENERATION ────────────────────────────
+const BedrockAI = (() => {
+  let _loading = false;
+
+  async function generate(challenge, tier) {
+    if (!AWS_CONFIG.USE_BEDROCK || AWS_CONFIG.API_URL === 'YOUR_API_GATEWAY_URL') {
+      // Fallback to local pre-written code
+      return { code: getAICode(challenge.id, tier), source: 'local' };
+    }
+
+    _loading = true;
+    try {
+      const data = await awsFetch(
+        `${AWS_CONFIG.API_URL}/ai-code`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            challengeId:    challenge.id,
+            challengeTitle: challenge.title,
+            challengeDesc:  challenge.desc,
+            task:           challenge.task,
+            exampleInput:   challenge.example_input,
+            exampleOutput:  challenge.example_output,
+            tier:           tier,
+          })
+        },
+        AWS_CONFIG.AI_TIMEOUT_MS
+      );
+      _loading = false;
+      console.log('🤖 Bedrock code generated via', data.model);
+      return { code: data.code, source: 'bedrock', model: data.model };
+    } catch (e) {
+      _loading = false;
+      console.warn('Bedrock fallback to local:', e.message);
+      return { code: getAICode(challenge.id, tier), source: 'local-fallback' };
+    }
+  }
+
+  return { generate, isLoading: () => _loading };
+})();
+
+// ── DYNAMODB: GLOBAL LEADERBOARD ───────────────────────────
+const GlobalLB = (() => {
+  let _cache = null;
+  let _lastFetch = 0;
+
+  async function fetch_top10() {
+    if (!AWS_CONFIG.USE_LEADERBOARD || AWS_CONFIG.API_URL === 'YOUR_API_GATEWAY_URL') {
+      return null;
+    }
+    // Cache for 30 seconds
+    if (_cache && Date.now() - _lastFetch < 30000) return _cache;
+    try {
+      const data = await awsFetch(
+        `${AWS_CONFIG.API_URL}/leaderboard`,
+        {},
+        AWS_CONFIG.LB_TIMEOUT_MS
+      );
+      _cache = data.leaderboard || [];
+      _lastFetch = Date.now();
+      return _cache;
+    } catch (e) {
+      console.warn('Leaderboard fetch failed:', e.message);
+      return null;
+    }
+  }
+
+  async function submit(playerName, score, tier, caughtAI, streak) {
+    if (!AWS_CONFIG.USE_LEADERBOARD || AWS_CONFIG.API_URL === 'YOUR_API_GATEWAY_URL') return;
+    try {
+      await awsFetch(
+        `${AWS_CONFIG.API_URL}/leaderboard`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ playerName, score, tier, caughtAI, streak })
+        },
+        AWS_CONFIG.LB_TIMEOUT_MS
+      );
+      _cache = null; // Invalidate cache
+      console.log('📊 Score submitted to DynamoDB');
+    } catch (e) {
+      console.warn('Score submit failed:', e.message);
+    }
+  }
+
+  async function render(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+
+    el.innerHTML = '<div class="glb-loading">Loading global rankings...</div>';
+
+    const data = await fetch_top10();
+    if (!data || data.length === 0) {
+      el.innerHTML = '<div class="glb-empty">No scores yet — be the first!</div>';
+      return;
+    }
+
+    const tierColors = { rookie:'var(--grn)', apprentice:'var(--cyn)', agent:'var(--gld)', elite:'var(--red)' };
+
+    el.innerHTML = data.map((p, i) => `
+      <div class="glb-row" style="animation-delay:${i * 0.06}s">
+        <span class="glb-medal">${p.medal}</span>
+        <span class="glb-name">${H.esc(p.playerName)}</span>
+        <span class="glb-tier" style="color:${tierColors[p.tier]||'var(--txt2)'}">
+          ${getTierConfig(p.tier).icon}
+        </span>
+        <span class="glb-score">${p.score.toLocaleString()}</span>
+        <span class="glb-caught">${p.caughtAI ? '✅' : '❌'}</span>
+        ${p.streak >= 2 ? `<span class="glb-streak">🔥${p.streak}</span>` : ''}
+      </div>`).join('');
+  }
+
+  return { fetch_top10, submit, render };
+})();
+
+// ── DYNAMODB: LIVE GLOBAL STATS ────────────────────────────
+const GlobalStats = (() => {
+  async function fetch_and_render() {
+    if (!AWS_CONFIG.USE_STATS || AWS_CONFIG.API_URL === 'YOUR_API_GATEWAY_URL') {
+      // Show placeholder stats
+      _renderStats({ totalGames: '—', catchRate: '—', totalPlayers: '—' });
+      return;
+    }
+    try {
+      const data = await awsFetch(`${AWS_CONFIG.API_URL}/stats`, {}, 4000);
+      _renderStats(data);
+    } catch (e) {
+      _renderStats({ totalGames: '—', catchRate: '—', totalPlayers: '—' });
+    }
+  }
+
+  function _renderStats(data) {
+    const games   = document.getElementById('stat-games');
+    const rate    = document.getElementById('stat-rate');
+    const players = document.getElementById('stat-players');
+    if (games)   games.textContent   = typeof data.totalGames === 'number' ? data.totalGames.toLocaleString() : data.totalGames;
+    if (rate)    rate.textContent    = typeof data.catchRate === 'number'  ? data.catchRate + '%' : data.catchRate;
+    if (players) players.textContent = typeof data.totalPlayers === 'number' ? data.totalPlayers.toLocaleString() : data.totalPlayers;
+  }
+
+  return { fetch_and_render };
+})();
+
+// ── AMAZON POLLY: VOICE NARRATION ──────────────────────────
+// Pre-synthesized audio using Web Speech API as fallback.
+// When you run setup_aws.py, replace these with actual Polly MP3 URLs from S3.
+const Voice = (() => {
+  let _enabled = true;
+  let _speaking = false;
+
+  // Polly S3 URLs — replace with actual URLs after running setup
+  const POLLY_CLIPS = {
+    lobby:    null, // 'https://your-bucket.s3.ap-south-1.amazonaws.com/polly/lobby.mp3'
+    coding:   null, // 'https://your-bucket.s3.ap-south-1.amazonaws.com/polly/coding.mp3'
+    voting:   null, // 'https://your-bucket.s3.ap-south-1.amazonaws.com/polly/voting.mp3'
+    results:  null, // 'https://your-bucket.s3.ap-south-1.amazonaws.com/polly/results.mp3'
+    caught:   null, // 'https://your-bucket.s3.ap-south-1.amazonaws.com/polly/caught.mp3'
+    escaped:  null, // 'https://your-bucket.s3.ap-south-1.amazonaws.com/polly/escaped.mp3'
+    streak:   null, // 'https://your-bucket.s3.ap-south-1.amazonaws.com/polly/streak.mp3'
+  };
+
+  // Web Speech API scripts (used until Polly URLs are set)
+  const SCRIPTS = {
+    lobby:   'Agents, stand by. Your mission is about to begin.',
+    coding:  'The clock is ticking. Write your solution. One of you... is not human.',
+    voting:  'Coding phase complete. Study the submissions carefully. The AI is hiding among them.',
+    results: 'The AI has been unmasked. Mission complete.',
+    caught:  'Excellent work, Agent. You identified the machine.',
+    escaped: 'The AI escaped detection. Better luck next round.',
+    streak:  'Impressive streak! Your multiplier is growing.',
+  };
+
+  function _playMP3(url) {
+    if (!url) return false;
+    try {
+      const audio = new Audio(url);
+      audio.volume = 0.7;
+      audio.play().catch(() => {});
+      return true;
+    } catch(e) { return false; }
+  }
+
+  function _speak(text) {
+    if (!_enabled || _speaking) return;
+    if (!('speechSynthesis' in window)) return;
+    _speaking = true;
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.rate   = 0.88;
+    utt.pitch  = 0.85;
+    utt.volume = 0.75;
+    // Try to use a deeper/dramatic voice
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v =>
+      v.name.includes('Daniel') ||
+      v.name.includes('Alex')   ||
+      v.name.includes('Google UK English Male') ||
+      v.lang === 'en-GB'
+    );
+    if (preferred) utt.voice = preferred;
+    utt.onend = () => { _speaking = false; };
+    window.speechSynthesis.speak(utt);
+  }
+
+  function say(clipName) {
+    if (!_enabled) return;
+    // Try Polly MP3 first, fall back to Web Speech
+    const url = POLLY_CLIPS[clipName];
+    if (!_playMP3(url)) {
+      _speak(SCRIPTS[clipName] || '');
+    }
+  }
+
+  function toggle() {
+    _enabled = !_enabled;
+    if (!_enabled) window.speechSynthesis?.cancel();
+    return _enabled;
+  }
+
+  function setPollyUrl(clipName, url) {
+    POLLY_CLIPS[clipName] = url;
+  }
+
+  return { say, toggle, isEnabled: () => _enabled, setPollyUrl };
+})();
+
 </script>
 
 <!-- ACCUSATION CHAT -->
@@ -3552,5 +4016,17 @@ const Wildcard = (() => {
 
 <!-- REACTION FLOATS -->
 <div id="reaction-wrap"></div>
+
+<!-- VOICE INDICATOR -->
+<div id="voice-indicator" onclick="const e=Voice.toggle();this.classList.toggle('muted',!e);Toast.info(e?'🔊 Voice on':'🔇 Voice off')">
+  <div class="voice-bars">
+    <div class="voice-bar"></div>
+    <div class="voice-bar"></div>
+    <div class="voice-bar"></div>
+    <div class="voice-bar"></div>
+    <div class="voice-bar"></div>
+  </div>
+  VOICE
+</div>
 </body>
 </html>
